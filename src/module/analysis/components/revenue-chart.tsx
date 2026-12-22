@@ -56,11 +56,11 @@ const RevenueChart: React.FC = () => {
 
 
     const getContent = () => {
-        if (isLoading) return <Skeleton className="w-full h-[350px] rounded-xl" />
+        if (isLoading) return <Skeleton className="w-full h-87.5 rounded-xl" />
         if (error) return <ErrorBlock message="Failed to load revenue data" />
 
         return (
-            <div className="h-[350px] w-full mt-4 -ml-4">
+            <div className="h-87.5 w-full mt-4 -ml-4">
                 <ResponsiveContainer width="100%" height="100%" minWidth={250}>
                     <LineChart data={chartData} margin={{ top: 5, right: 20, left: 10, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
@@ -100,7 +100,7 @@ const RevenueChart: React.FC = () => {
         <Card className="col-span-1 lg:col-span-8 overflow-hidden hover:shadow-md transition-all duration-300 border-border/50">
             <CardHeader className="flex flex-row items-center justify-between pb-6">
                 <CardTitle className="text-lg font-semibold">Revenue Analysis</CardTitle>
-                <div className="w-[160px]">
+                <div className="w-40">
                     <SelectField 
                         value={range}
                         onChange={(val) => setRange(val as RevenueRange)}

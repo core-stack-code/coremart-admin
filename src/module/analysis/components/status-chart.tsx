@@ -61,13 +61,13 @@ const StatusChart: React.FC = () => {
     }, [chartData]);
 
     const getContent = () => {
-        if (isLoading) return <Skeleton className="w-full h-[300px] rounded-xl mt-4" />
+        if (isLoading) return <Skeleton className="w-full h-75 rounded-xl mt-4" />
         if (error) return <ErrorBlock message="Failed to load status data" />
         if (chartData.length === 0) return <NoDataFound title="No Data" description={`No active ${chartType}s found`} />
         
         return (
             <div className="flex flex-col items-center h-full w-full justify-between mt-2">
-                <div className="h-[240px] w-full relative">
+                <div className="h-60 w-full relative">
                     <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                             <Pie
@@ -121,7 +121,7 @@ const StatusChart: React.FC = () => {
         <Card className="col-span-1 lg:col-span-4 overflow-hidden hover:shadow-md transition-all duration-300 border-border/50 flex flex-col">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-lg font-semibold">Status Analysis</CardTitle>
-                <div className="w-[120px]">
+                <div className="w-30">
                     <SelectField 
                         value={chartType}
                         onChange={(val) => setChartType(val as StatusAnalysisParams['type'])}
